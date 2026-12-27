@@ -1,6 +1,6 @@
 # Notice
 
-`SKILL.md` keeps the design tree, the rounds, the frontier, the question format and the split between facts and decisions of `skills/productivity/grilling` in https://github.com/mattpocock/skills at commit c55ee46073ed923f86ce59a5eb3b6d895095d1b7, and adds the Cairn regimes, destination, fog, scouts, drafts and re-invocation. `TREE-FORMAT.md` and `INTENT-FORMAT.md` are written for Cairn. MIT License, Copyright (c) 2026 Matt Pocock.
+`SKILL.md` keeps the design tree, the rounds, the frontier, the question format and the split between facts and decisions of `skills/productivity/grilling` in https://github.com/mattpocock/skills at commit c55ee46073ed923f86ce59a5eb3b6d895095d1b7, and adds the Cairn regimes, destination, fog, scouts, the three forms of a need facing what exists, drafts and re-invocation. `TREE-FORMAT.md` and `INTENT-FORMAT.md` are written for Cairn. MIT License, Copyright (c) 2026 Matt Pocock.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 

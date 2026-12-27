@@ -73,11 +73,11 @@ When the pilot states how something works, send a scout to check whether the cod
 
 ### Look for a parent before creating
 
-Before adding a term, look in `CONTEXT.md` for a parent or neighbouring concept. Refine or extend it rather than create a near-duplicate.
+Before adding a term, look for a parent or neighbouring concept in `CONTEXT.md` and, by scout, in the code. Extend it or redefine it rather than create a near-duplicate. During ideation, ideate says which form answers the need and what the pilot decides.
 
 ### Record each term as it is resolved
 
-When a term is resolved, record it right there. Don't batch these up: capture them as they happen. During ideation, the session writes it as a question of nature concept, decided, with the pilot's words. As architect, you write it in `CONTEXT.md`, in the format of [CONTEXT-FORMAT.md](./CONTEXT-FORMAT.md).
+When a term is resolved, record it right there. Don't batch these up: capture them as they happen. During ideation, the session writes it as a question of nature concept or integration, decided, with the pilot's words. As architect, you write it in `CONTEXT.md`, in the format of [CONTEXT-FORMAT.md](./CONTEXT-FORMAT.md).
 
 `CONTEXT.md` should be totally devoid of implementation details. Do not treat `CONTEXT.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
 

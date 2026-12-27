@@ -2,7 +2,7 @@
 name: architecture-critique
 description: Critique the architecture of a Cairn epic's diff at its closing review, or of the whole repository at the pilot's request, and return to the session what would make the modules deeper, with the candidates rejected. Only the session launches it. It reads in the session's clone and writes nothing.
 tools: Read, Grep, Glob, Bash
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: high
 maxTurns: 80
 skills:

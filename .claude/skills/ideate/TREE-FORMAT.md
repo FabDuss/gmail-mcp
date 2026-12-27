@@ -15,7 +15,7 @@
 - Identifier and short title.
 - Depends on: the questions and facts it needs. This decides what can be asked now; a fact not found yet blocks only what depends on it.
 - Regime: opening or converging.
-- Nature: destination, need, possibility, concept, limit.
+- Nature: destination, need, possibility, concept, integration, limit.
 - Resolution: conversation, scout, prototype.
 - The question and the options considered, with the reason each rejected option was rejected.
 - Your recommendation, in converging only.

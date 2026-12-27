@@ -3,7 +3,7 @@ name: lang-rust
 description: Rust rules, for .rs files only. Preloaded by the planner, the coder and the judge; apply them to those files and to no other.
 ---
 
-These rules govern every `.rs` file of a work-package. The coder writes to them and the judge cites them by number, from the same file. Conventions specific to the repo live in the exemplar module named in the brief. What rustc, rustfmt or the configured Clippy lints already enforce stays with them.
+These rules govern every `.rs` file of a work-package, test code aside. A file the test runner collects as tests, or a `#[cfg(test)]` module, answers to test-discipline alone. A helper or a program that tests import answers to these rules. The coder writes to them and the judge cites them by number, from the same file. Conventions specific to the repo live in the exemplar module named in the brief. What rustc, rustfmt or the configured Clippy lints already enforce stays with them.
 
 Read the crate's `Cargo.toml`, workspace settings, toolchain file and CI commands to learn its edition, minimum supported Rust version, targets, features and runtime. They are context for these rules, not permission to change the toolchain, dependencies or gates.
 

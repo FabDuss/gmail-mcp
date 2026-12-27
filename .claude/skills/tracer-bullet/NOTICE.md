@@ -6,7 +6,7 @@ This skill is written for Cairn. It draws on three sources:
 - `skills/engineering/to-tickets` in https://github.com/mattpocock/skills at commit d81f3a1, MIT licence: the vertical-slice rules, "what to build from the user's perspective, not layer by layer", "avoid file paths", wide refactors as the exception sequenced in expand and contract, and prefactoring first, which becomes levers first.
 - `skills/principle-sequence-verifiable-units` in the `pstack` folder of https://github.com/cursor/plugins at commit fae2c6e, MIT licence: each unit ends in a verifiable state, and delivery is ordered so the sequence proves itself.
 
-The tracker, the quiz to the user and the acceptance-criteria checkboxes of to-tickets are left out: Cairn has no tracker, the pilot approves at the barrier, and the DoD lives in `design.md`.
+The tracker, the quiz to the user and the acceptance-criteria checkboxes of to-tickets are left out: Cairn has no tracker, the barrier's observation stands in for the acceptance criteria, and the DoD lives in `design.md`.
 
 `to-tickets`: MIT License, Copyright (c) 2026 Matt Pocock. `principle-sequence-verifiable-units`: MIT License, Copyright (c) 2026 Lauren Tan.
 

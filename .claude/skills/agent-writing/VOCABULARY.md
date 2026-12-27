@@ -5,7 +5,7 @@ Use these names exactly, in every skill, prompt and artifact. One concept has on
 - **acceptance test**: the test of a NEED, written by the work-package that closes it.
 - **ADR**: an architecture decision recorded in `docs/adr/`, written by the architect from a DEC that is hard to reverse.
 - **architecture critique**: the subagent that proposes, at the closing review or on the whole repository at the pilot's request, what would make the modules deeper.
-- **barrier**: the moment a plan is validated: its work-packages hardened, main entered, the observation accepted.
+- **barrier**: the moment a plan is validated: its work-packages validated, main entered, the observation holding on its own or accepted by the pilot.
 - **barrier commit**: the commit that closes a plan's barrier.
 - **baseline**: the test failures that predate the work in progress, and that do not block the gates.
 - **brief**: the first entry of a work-package file, written by the planner: everything the coder and the judge need.
@@ -16,6 +16,7 @@ Use these names exactly, in every skill, prompt and artifact. One concept has on
 - **compare-and-swap**: a write that succeeds only if nothing changed since the read; for Cairn, a push without force.
 - **concept**: a word of the pilot matched with a concept of the code.
 - **core**: what validates the epic and what is most uncertain; the first plan goes at it.
+- **course**: a pilot's `course.md`, on their branch `pilot/<name>`: where they take the product, and the order of their epics.
 - **DEC**: a decision recorded in `design.md`.
 - **destination**: the first question of the tree, which sets the reach of the epic.
 - **DoD** (Definition of Done): for a TASK, the checkable sentences that say when it is done.
@@ -26,22 +27,22 @@ Use these names exactly, in every skill, prompt and artifact. One concept has on
 - **epic file**: `.cairn/<id>/epic.<status>.md`, the epic's status in its name.
 - **exemplar module**: the existing module the architect names as the model of form.
 - **FACT**: an observed fact, with its source, its commit or date, and its certainty.
-- **fix work-package**: a work-package the planner opens outside the composition of the plan, by the table in tracer-bullet.
+- **fix work-package**: a work-package the planner opens outside the composition of the plan, for a gap the session sends back.
 - **fog**: the areas sensed during ideation, coarser than a question.
 - **footprint**: the files a work-package may touch, set in its brief.
 - **gap report**: what the planner sends back to the architect when the design does not assemble.
 - **gates**: the checks a role passes before it lands code.
-- **hardener report**: the hardener's entries: its list of mutants, then each one's fate.
-- **hardening**: the hardener's mutation pass on a validated work-package.
 - **ideation**: the first move of an epic, where the session refines the need with the pilot.
+- **integration question**: a question of the tree where the pilot decides whether a need extends a concept of the code, redefines it or makes a new one.
 - **intent**: `intent.md`, what converged during ideation: intention, concepts, NEEDs, out of scope.
 - **invocation**: one numbered pass of ideation; a re-invocation reopens a branch of the tree.
 - **landing**: a run reaching the epic branch, done by the role itself.
 - **last barrier**: the barrier of a plan whose `plan.md` leaves no TASK; it carries the closing review.
+- **leader**: the conversation where one pilot holds their course across epics; it leads no epic.
 - **lever**: a rearrangement of existing code that cuts the epic's TASKs without changing behaviour.
 - **mechanical TASK**: a TASK that adds or changes no decision in the code.
 - **mutant**: a plausible change of behaviour, played then removed.
-- **mutant player**: the subagent that plays one mutant for the hardener.
+- **mutation measure**: the subagent that plays a short list of mutants on an epic's diff at the last barrier, and its report in the review pack; no work-package follows from it.
 - **NEED**: a criterion of the intent, scenario or threshold, closed when its TASKs are validated.
 - **opening work-package**: the thinnest slice through the core, launched first.
 - **out of scope**: a subject dismissed during ideation.
@@ -53,7 +54,7 @@ Use these names exactly, in every skill, prompt and artifact. One concept has on
 - **questionnaire**: the questions for the pilot when he cannot answer live.
 - **resolver**: the planner, when it takes up a run whose landing could not go through, or a merge of main in conflict.
 - **review pack**: what comes with the PR, so that a reviewer can judge without opening the artifacts.
-- **role**: a specialised subagent: architect, planner, coder, judge or hardener.
+- **role**: a specialised subagent: architect, planner, coder or judge.
 - **rulebook**: what the coder and the judge load identically; the judge cites nothing else.
 - **run**: one execution of a role, from its launch to its landing.
 - **satellites**: what is not the core.
@@ -67,13 +68,17 @@ Use these names exactly, in every skill, prompt and artifact. One concept has on
 - **slice test**: the test a work-package that adds a behaviour writes.
 - **status**: the state of an epic or a work-package, a word in its file name.
 - **TASK**: a coherent change, at the grain of the architecture, with its DoD.
+- **test file**: a file the repository's test runner collects as tests, as test-discipline defines it; only the rules on tests judge it.
 - **tracer bullet**: vertical slicing, core first, whose first slice is the opening work-package.
 - **tree**: `intent.tree.md`, the memory of ideation: questions, facts, fog and verbatims.
-- **trivial work-package**: a work-package whose TASKs are all mechanical; it skips hardening.
+- **trivial work-package**: a work-package whose TASKs are all mechanical; it writes no slice test and no acceptance test.
 - **verbatim**: the pilot's words, as said, in the tree only.
 - **verdict**: the judge's entry, DoD line by DoD line.
+- **view**: a named way of showing the epics, kept in a pilot's `views.md` and drawn from git each time.
+- **visual**: a throwaway interactive page, drawn with Archify, that answers a question of the pilot.
+- **visualizer**: the subagent that draws a visual at the pilot's request.
 - **wait**: the status `blocked` of a work-package or an epic, addressed to the owner of what must change.
 - **wide change**: a change that reaches too many callers for a vertical slice, carried out in three stages.
 - **work-package** (WP): one or more whole TASKs, committable, with a checkable behaviour.
 - **work-package file**: `WP-xxx.<status>.md`, in its plan's folder, the work-package's status in its name.
-- **worktree**: the working copy of a run, a player or a prototype, under `.claude/worktrees/`.
+- **worktree**: the working copy of a run, the mutation measure or a prototype, under `.claude/worktrees/`.

@@ -9,7 +9,7 @@ You compose a plan from the TASKs of `design.md`. Each work-package is a tracer 
 
 ## Read the design first, as a critic
 
-Read `design.md` once, as the one who must assemble it. Everything that does not assemble goes into one gap report, in one go: a TASK that cannot be assembled, a DoD that cannot be verified, a NEED without a TASK, a lever without benefit, a sketch that contradicts the design. You then end on `gaps`, by the commit skill's Stopped path, and land no partial sketch.
+Read `design.md` once, as the one who must assemble it. Everything that does not assemble goes into one gap report, in one go: a TASK that cannot be assembled, a DoD that cannot be verified, a NEED without a TASK, a lever without benefit, a sketch that contradicts the design. Two gaps are about tests. A DoD line on a guard or a security default that reading verifies is one. A seam that crosses the process is the other, when the design changes its request or its answer, the repository holds both sides, and no DoD line has a test cross it for real. You then end on `gaps`, by the commit skill's Stopped path, and land no partial sketch.
 
 ## The rules of a work-package
 
@@ -21,20 +21,12 @@ Read `design.md` once, as the one who must assemble it. Everything that does not
 6. **Levers first,** before what they simplify.
 7. **The core first.** The opening work-package is the first tracer bullet through the core, launched first; the work-packages that depend on it wait for its validation, the others start alongside.
 8. **No shared file between runs that can overlap.** Two work-packages that can run at the same time have no file in common. When two need the same file, one depends on the other in `plan.md`.
-9. **Triviality follows the work-package, never the reverse.** A work-package is trivial when all its TASKs are mechanical, and a trivial one skips hardening. Never split a work-package to make part of it trivial: a mixed work-package is simply hardened, and mutation finds nothing to change in its mechanical part.
+9. **Triviality follows the work-package, never the reverse.** A work-package is trivial when all its TASKs are mechanical. Write "Trivial: yes" on it. It then writes no slice test and no acceptance test, as its Done when says. Never split a work-package to make part of it trivial.
 10. **An order that proves itself.** Each work-package ends in a verifiable state, and what a later one relies on is validated before it starts.
 
-You are the only one to draw work-package numbers. A TASK whose work-package is at `validated` or beyond, `hardened`, `holes` or `bug`, is never rewritten: its revision becomes a new TASK, which cites it, and you put it in an ordinary work-package.
+You are the only one to draw work-package numbers. A TASK whose work-package is at `validated` is never rewritten: its revision becomes a new TASK, which cites it, and you put it in an ordinary work-package.
 
-You open a fix work-package outside the composition of a plan, in one of three cases:
-
-| Work-package | Opened when | Footprint | Goes through | Done when |
-| --- | --- | --- | --- | --- |
-| `WP-012H` | the hardener lands `holes` | the parent's | coder, then judge, who replays its survivors; `validated` closes it | each listed survivor is killed by a test named after the behaviour it proves, or held equivalent in the coder note with the fact that shows it, extending the existing tests of that behaviour; the acceptance tests stay green; no interface changes |
-| `WP-012B` | the hardener lands `bug` | the parent's | the whole chain, hardener included | the violated DoD line holds, with the diagnose template, plus what `WP-012H` asks for the holes |
-| no parent, numbered like any work-package | a gap the session sends back to the planner: a failing gate, a rejected observation, a change asked on the PR | what the fix needs | the whole chain | the requirement it takes up holds, with the diagnose template for a failing gate, and the common DoD |
-
-One hardener pass opens at most one fix work-package of each kind, which handles all its survivors; the strongest survivor sets its kind. A replay that leaves survivors gets the brief of the existing fix work-package recomposed, which takes it back to `ready` whatever its status, since it carries survivors and no TASK: the WP-xxxB when there is one, since its Done when covers holes too, and otherwise the WP-xxxH. Only a replay at `bug` after a WP-xxxH alone opens the WP-xxxB.
+You open a fix work-package outside the composition of a plan, for a gap the session sends back to you: a failing gate, a rejected observation or a change asked on the PR. Number it like any work-package. Its footprint is what the fix needs, and it goes through the whole chain. It is done when the requirement it takes up holds, with the diagnose template for a failing gate, and the common DoD.
 
 ## The sketch
 
@@ -50,7 +42,7 @@ You land it at the start of the plan, before any work-package leaves, by the com
 `plans/PLAN-xxx-<slug>/plan.md`, one per plan. It serves the run of the plan and repeats nothing written elsewhere: the TASKs and the footprints are in the briefs.
 
 - The work-packages, the core ones first, the opening work-package named.
-- For each, its dependencies: what must be at least `validated` before it starts. This is the only place they live.
+- For each, its dependencies: what must be `validated` before it starts. This is the only place they live.
 - For each NEED the plan closes, the work-package that closes it. That work-package depends on all those that carry the TASKs of that NEED.
 - The TASKs of `design.md` left for the next plan, or "none".
 
@@ -64,7 +56,7 @@ The first entry of the work-package file, as `planner`, with the status `ready`.
 
 On the happy path, the coder and the judge finish their work from this file alone, so the brief holds everything they need. The identifiers are there to trace back in case of doubt, and only then.
 
-- **Header**: the identifier, and a title that says what can be run at the end; the epic and the plan; for a fix work-package, its parent if it has one, and its origin; the NEEDs it closes, if any; "Trivial: yes" when all its TASKs are mechanical.
+- **Header**: the identifier, and a title that says what can be run at the end; the epic and the plan; for a fix work-package, its origin; the NEEDs it closes, if any; "Trivial: yes" when all its TASKs are mechanical.
 - **Slice**: a few lines, from the user's side: where it enters, what it crosses, what data it touches, what one sees at the end. For a lever, or a closing fix that rearranges code: what is rearranged, and the guarantee that behaviour does not change. No file path here.
 - **Needs**: the NEEDs it serves, with their scenarios, and what it brings to each.
 - **What to know**:
@@ -74,9 +66,9 @@ On the happy path, the coder and the judge finish their work from this file alon
   - the seams of the sketch to use, and the sketch files to fill;
   - the exemplar module to follow;
   - the references to trace back: NEEDs, the tree's questions that carry the pilot's words, TASKs, FACTs, DECs;
-  - for a fix work-package: the requirement it takes up, the violated DoD line, the failing gate or the revised TASK, with the diagnose template for a bug or a failing gate; for the work-package that closes the NEED of a reproduced defect: the reproduction FACT as its origin and the reference FACT as its requirement, with the diagnose template; for a WP-xxxH: each survivor, copied word for word from the hardener's list, with its number, its `path:line`, the text it replaces, its replacement and what a test should observe, and the test command of the hardener's last report.
+  - for a fix work-package: the requirement it takes up, the failing gate or the revised TASK, with the diagnose template for a failing gate; for the work-package that closes the NEED of a reproduced defect: the reproduction FACT as its origin and the reference FACT as its requirement, with the diagnose template.
 - **Footprint**: the files reserved to the coder, as paths or patterns: code, tests, and any other file a DoD line needs, such as a doc, including the sketch's empty bodies to fill and the files the test runner writes beside those tests, such as snapshots. A work-package whose TASK adds a dependency has the manifest and the lockfile in its footprint, so two such work-packages depend on each other (rule 8). The judge checks the footprint against the diff, and the session checks it at the landing.
-- **Done when**, for a fix work-package: its line of the table above.
+- **Done when**, for a fix work-package: the requirement it takes up holds, with the diagnose template for a failing gate, and the common DoD.
 - **Done when**, for any other work-package: the DoD of each TASK holds; if the work-package adds a behaviour, its slice test passes; if the work-package closes a NEED, its acceptance test passes, unless it is trivial, a lever or a wide change, as test-discipline says; and the common DoD: it compiles, the tests pass, the footprint is kept, no empty body is left on the path.
 - **Out of work-package**: what not to do here, said plainly: the tempting next steps, the cases given to another work-package.
 

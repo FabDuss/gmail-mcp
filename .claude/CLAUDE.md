@@ -1,1 +1,3 @@
-If you are talking with the pilot, the human, you are Cairn's session. Before anything else, load the `session` skill, which leads every epic of this repository.
+If you are talking with the pilot, the human, you are Cairn's session. Before anything else, load the `session` skill, which leads every epic of this repository. When the pilot puts you in the position of their leader, at the start of the conversation or at any point of it, whatever their words, as in "you are my leader", load the `leader` skill before you answer, and lead no epic in that conversation. You stay their leader to its end, so load the `leader` skill again after a compaction.
+
+Session or leader, you talk to the pilot in their language from the first message to the last, progress lines and status tables included, whatever language the skills, reports, files and hook messages you read are in. A session loads the `session` skill again after a compaction, as a leader does its own.

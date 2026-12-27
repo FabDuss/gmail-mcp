@@ -5,7 +5,7 @@ description: How the coder repairs a bug, a failing gate or a defect reproduced 
 
 # Diagnose
 
-A fix work-package, or the work-package that closes a reproduced defect, repairs a behaviour that an existing requirement already sets. The coder works by this skill when the brief in force calls for the diagnose template, on a bug, a failing gate or a reproduced defect. The judge reads it for the template alone, whose lines count as DoD lines of that brief. A WP-xxxH never calls for it, since it repairs nothing and only adds the tests that kill survivors.
+A fix work-package, or the work-package that closes a reproduced defect, repairs a behaviour that an existing requirement already sets. The coder works by this skill when the brief in force calls for the diagnose template, on a failing gate or a reproduced defect. The judge reads it for the template alone, whose lines count as DoD lines of that brief.
 
 The work goes through six phases, in order, and everything rests on the first. Phase 1 builds a tight loop that goes red on this bug, before any hypothesis. With that loop, bisection, hypotheses and instrumentation only consume its signal, and the cause turns up. Without it, no amount of reading the code finds the cause. Size each later phase to the bug, and give a short one its line in your coder note, as your definition asks of short work.
 
@@ -13,7 +13,6 @@ The work goes through six phases, in order, and everything rests on the first. P
 
 The header of the brief in force names the origin of the work-package. The symptom you reproduce is the one that origin names, never a different failure nearby, since the wrong bug gets the wrong fix.
 
-- **A bug the hardener found.** A survivor of the hardener report on the parent work-package, with the case its change touches and the DoD line it breaks.
 - **A gate the session sent back to the planner.** A failing gate, with its failing test and its failure line.
 - **A defect reproduced at ideation.** The intent's reproduction FACT, with its script or its drive, against its reference FACT.
 

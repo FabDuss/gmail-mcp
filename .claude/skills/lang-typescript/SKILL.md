@@ -3,7 +3,7 @@ name: lang-typescript
 description: TypeScript rules, for .ts and .tsx files only. Preloaded by the planner, the coder and the judge; apply them to those files and to no other.
 ---
 
-These rules govern every `.ts` and `.tsx` file of a work-package. The coder writes to them and the judge cites them by number, from the same file. Conventions specific to the repo live in the exemplar module named in the brief. What the compiler enforces stays with it, and so does what the linter enforces where the repository enforces its lint, as the commit skill says.
+These rules govern every `.ts` and `.tsx` file of a work-package, test files aside. A file the repository's test runner collects as tests answers to test-discipline alone. A helper or a program that tests import answers to these rules. The coder writes to them and the judge cites them by number, from the same file. Conventions specific to the repo live in the exemplar module named in the brief. What the compiler enforces stays with it, and so does what the linter enforces where the repository enforces its lint, as the commit skill says.
 
 ## Principle
 

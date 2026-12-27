@@ -1,13 +1,15 @@
 ---
 name: test-discipline
-description: How a test proves a behaviour, from the DoD line to the assertion, and the shape rule for code. Preloaded by the architect, the coder, the judge and the hardener.
+description: How a test proves a behaviour, from the DoD line to the assertion, and the shape rule for code. Preloaded by the architect, the coder and the judge.
 ---
 
 # Test discipline
 
-A test proves a behaviour. It calls the code the way its callers do, and compares what they observe with a value that comes from outside the code. These rules say what such a test is, where it goes, what runs for real in it, how the coder writes it and how the judge checks it. They end with the shape rule, which every line of code follows.
+A test proves a behaviour. It calls the code the way its callers do, and compares what they observe with a value that comes from outside the code. These rules say what such a test is, where it goes, what runs for real in it, how the coder writes it and how the judge checks it. They end with the shape rule, which every line of code outside the test files follows.
 
-They are part of the rulebook that the coder and the judge load identically. The coder writes to them, and the judge cites them by number. The architect reads them to write how each DoD line is verified, in the section "A DoD line". The hardener reads them to say what a test should observe, in the section "The hardener". The words module, interface, seam and adapter mean what codebase-design says.
+A test file is a file the repository's test runner collects as tests, by the patterns its configuration states. Where a language keeps tests inside a code file, as a Rust `#[cfg(test)]` module does, that module counts as a test file and the rest of the file does not. A helper, a fixture or a program that tests import is not a test file, wherever it sits. On a test file, the rules on tests below and rule 31 hold. The language skills, codebase-design's architecture rules, the exemplar module and rules 27 to 30 judge the other files.
+
+They are part of the rulebook that the coder and the judge load identically. The coder writes to them, and the judge cites them by number. The architect reads them to write how each DoD line is verified, in the section "A DoD line". The words module, interface, seam and adapter mean what codebase-design says.
 
 ## A good test
 
@@ -66,7 +68,7 @@ test("the total sums the line items", () => {
     | Remote but owned | the in-memory adapter of its port, the only place where a test simulates a service of your own |
     | True external | a mock adapter at its port |
 
-    Your own modules and the internal collaborators of a module run for real. The clock and randomness reach the module through its interface, and the test passes fixed values. A port to a true external service offers one function per operation, never one generic fetcher, so that each mock returns one shape.
+    Your own modules and the internal collaborators of a module run for real. The clock and randomness reach the module through its interface, and the test passes fixed values. A port to a true external service offers one function per operation, never one generic fetcher, so that each mock returns one shape. A DoD line verified across a seam of the process runs both sides for real in its test, the adapter that calls and the code that receives its request, whatever this table gives each side alone.
 13. **Real tests.** Prefer the test primitives of the framework the code runs on, with their checks for leaked resources, over a double of that framework. Check a user interface on a running build.
 
 ## The loop
@@ -77,7 +79,7 @@ For the coder, on each DoD line that the brief proves by a test.
 15. **One cycle at a time.** One seam, one test, then the minimal code that turns it green, then the next test. What each cycle teaches shapes the next test.
 16. **Minimal green.** Write only the code the red test asks for, and nothing a later test or a later work-package might want.
 17. **Refactoring stays out of the loop.** A rearrangement beyond the lines the DoD needs is a lever, which the architect designs, or a proposal of the closing review, which the pilot makes a draft epic or a closing fix. Leave it, and name it in your note.
-18. **Nothing to test, nothing to write.** A guard, a security default or a cosmetic change gets no test before the code. The hardener mutates the guard and says whether a test is missing. Name the line in your note.
+18. **Nothing to test, nothing to write.** A cosmetic change gets no test. A guard or a security default that a DoD line names is a behaviour like any other. Its test gives the case the guard refuses, or leaves unset what the default closes, and asserts the literal outcome the line gives. It fails first on the code without the guard. A guard that no DoD line names gets no test. Name its line in your note.
 19. **Slice and acceptance.** A work-package that adds a behaviour writes its slice test, which enters where the brief's slice enters and checks what one sees at its end. The work-package that closes a NEED also writes the NEED's acceptance test, which plays its scenario, or checks its threshold for a constraint NEED, and passes before the run ends. For a lever, a trivial work-package or a wide change, the existing suite, which stays green, and the judge's reading stand in for these tests. The acceptance test stays in the suite. Acceptance itself comes from the barrier's observation, which never reuses it.
 
 ## Guardrails
@@ -91,12 +93,13 @@ For the coder, on each DoD line that the brief proves by a test.
 The judge runs it on every test of the diff, before reading the code. The coder runs it on every test before keeping it.
 
 23. **The source of the expected value.** A literal, a worked example or the scenario holds. A value taken from the code under test, or recomputed the way the code computes it, makes the test tautological.
-24. **The discrimination check.** Name a plausible wrong behaviour for the DoD line and the assertion that would fail for it. Returning `undefined` or doing nothing is one probe, not a universal verdict: `toBeDefined` and `toBeTruthy` fail on `undefined`, while an absence may be the expected result. Failing this probe does not establish the whole DoD line either. These five shapes call for inspection, not rejection by matcher name:
+24. **The discrimination check.** Name a plausible wrong behaviour for the DoD line and the assertion that would fail for it. Returning `undefined` or doing nothing is one probe, not a universal verdict: `toBeDefined` and `toBeTruthy` fail on `undefined`, while an absence may be the expected result. Failing this probe does not establish the whole DoD line either. These six shapes call for inspection, not rejection by matcher name:
     - **Weak or no assertion.** No assertion, or only a broad property such as `toBeDefined`, `toBeTruthy`, `not.toThrow`, `toBeInstanceOf` or `toBeGreaterThan(0)`. Check whether the DoD asks for that property or for a more specific result that could still be wrong.
     - **Mock or absence only.** A call count says nothing about its payload. An empty result or a missing call may be required; check that an unwanted result or effect would fail the test, and that the suite also detects an implementation that always returns empty or does nothing where the contract requires otherwise.
     - **Self-referential.** An expected value obtained from the same computation cannot independently establish its correctness, as in `expect(f(a)).toBe(f(a))`. Trace helpers used for the expected value by rule 23.
     - **Constant pin.** An exact constant can be a requirement. Comparing it with an independently specified value checks that value, not whether the mechanism uses it. If the DoD claims the mechanism's behaviour, exercise the mechanism.
     - **Fixture asserts fixture.** The assertion only confirms data prepared by the test, without any result or effect of the subject. A subject called during setup can still produce a result worth asserting; its call location alone decides nothing.
+    - **Cast double.** A double, a fixture or an answer that the test builds through a cast, such as `as never` or `as unknown as T`, escapes the compiler. Check that it holds no value its type forbids and lacks none its type requires. A test that hands the subject an answer the real collaborator cannot give proves nothing about the subject.
 25. **The fix.** Exercise the subject through its interface with a concrete input, and assert the expected result or observable effect from the scenario, as in `expect(slugify("Hello, World!")).toBe("hello-world")`. Strengthen only what the DoD requires. For an absence, cover the contrasting input where the contract requires presence, in this test or another. For a constant used by a mechanism, exercise that mechanism. For an external mock, check the required payload or observable effect, not just the call count. If the line cannot be proved this way, put it in question by rule 20 rather than inventing an expected value.
 26. **What passes anyway.** A test of a relation across a table's rows, such as a key present in two tables or a parent that exists, and a compile-time check in a type-test file such as `*.test-d.ts`.
 
@@ -104,7 +107,7 @@ A test holds a DoD line only for the behaviour its assertions distinguish from a
 
 ## The shape rule
 
-The readability rule for code, tests included, that the coder and the judge share. It holds on the lines a diff writes.
+The readability rule for code, that the coder and the judge share. It holds on the lines a diff writes outside the test files. Rule 31 holds on the test files too.
 
 27. **One pass.** The control flow reads in one pass, from top to bottom.
 28. **No extraction for one caller.** A function with a single caller stays inline in it, unless its name states a domain rule or a rule of the language skill or of the architecture rules sets it apart, such as lang-typescript's pure core. A wrapper with one caller folds into that caller. Count the callers across the repository.
@@ -117,15 +120,12 @@ The readability rule for code, tests included, that the coder and the judge shar
 For the architect. Each line of a DoD says how it is verified.
 
 - **By a test.** The line names the level, as the repository names it (rule 10). It says whether the test extends the existing tests of the behaviour or is new because the behaviour is new (rule 9). It says what runs for real and what is simulated, by the category of each dependency (rule 12). It names behaviours and modules, never a test file.
-- **By reading**, when there is nothing to test (rule 18).
-
-## The hardener
-
-You never read the tests. For each mutant of your list, write what a test should observe in the terms of rules 1 and 2: a behaviour at an interface, with its literal expected value, at a level the repository names.
+- **By reading**, when there is nothing to test (rule 18), as on a cosmetic change.
+- **A guard or a security default** that the design relies on has its own DoD line, verified by a test. The line gives the case the guard refuses, or what the default closes, with its literal outcome. Reading never verifies it.
+- **A seam of the process.** When a TASK changes what passes through a seam that crosses the process, the request or its answer, and the repository holds both sides, one DoD line is verified by a test where the real adapter reaches the real code that receives its request, at the lowest level the repository names where both run. When several TASKs carry the change, the line belongs to the one that completes it. The tests of each side simulate the other, so they prove nothing of what passes between them. Where no level of the repository runs both sides, the line says so and names the type or the schema that both are read against, and the observation of the NEED crosses the seam.
 
 ## Done when
 
-- **Architect.** Every DoD line says how it is verified: by a test, with its level, extended or new, and what is real or simulated, or by reading.
-- **Coder.** Every DoD line that a test proves has its test, which failed first for the reason its line names and passes now. Every test you wrote passes the tautology check and is named by its behaviour, and the shape rule holds on every line of your diff.
+- **Architect.** Every DoD line says how it is verified: by a test, with its level, extended or new, and what is real or simulated, or by reading. Each guard or security default the design relies on, and each seam of the process whose request or answer a TASK changes, has the line that the section "A DoD line" asks for.
+- **Coder.** Every DoD line that a test proves has its test, which failed first for the reason its line names and passes now. Every test you wrote passes the tautology check and is named by its behaviour, and the shape rule holds on every line of your diff outside the test files, rule 31 on every line.
 - **Judge.** Every test of the diff has been through the tautology check, and every finding on a test or on the shape of the code cites its rule number.
-- **Hardener.** Every mutant of your list says what a test should observe, in the terms above.
