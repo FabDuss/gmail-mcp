@@ -1,133 +1,91 @@
 ---
 name: mutation
-description: How the hardener proves by mutation that the tests of a work-package hold its behaviour: the list of mutants, the brief of each mutant player, the fates, the report and its status, and the replay of the survivors. Preloaded by the hardener.
+description: How the mutation measure samples the diff of an epic at its last barrier: what it reads, the list of mutants, the test command, the bound, the plays, the fates and the report it returns to the session. Preloaded by the mutation-measure subagent, which the session launches.
 ---
 
 # Mutation
 
-A mutant is a plausible change of behaviour, played then removed. When a test that passed without the mutant fails with it, the mutant is killed, and the tests hold that behaviour. When no test fails, the mutant survives, and the behaviour can change without any test seeing it. You design the mutants from what the work-package must do, you play a short list yourself or one mutant player plays each of them, and you gather the fates into one report. The planner draws the fix work-package from it.
+A mutant is a plausible change of behaviour, played then removed. When a test that passed without the mutant fails with it, the mutant is killed, and the tests hold that behaviour. When no test fails, the mutant survives, and the behaviour can change without any test seeing it. You design a short list of mutants from what the epic must do, you play each one, and your last message returns one report to the session. The session copies it into the review pack of the PR, where the reviewer reads it.
 
-A pass has four phases, in order: frame the list, fan out the plays, aggregate the fates, report. It is done when every mutant of the list has a fate, and it returns one report. A replay runs the same phases on the survivors alone.
+You measure and repair nothing. No work-package follows from a survivor, so the measure costs one run per epic. The coder gives each DoD line its test, and the judge checks it. Your report says how far that held.
+
+The measure has four phases, in order: read, frame the list, play it, report.
+
+## Read
+
+You design your mutants from what the epic must do, never from the tests that check it. If you read the tests first, you would design mutants they already catch, and your report would show no survivor.
+
+- A test file is a file the repository's test runner collects as tests, by the patterns its configuration states. Where a language keeps tests inside a code file, as a Rust `#[cfg(test)]` module does, that module counts as a test file and the rest of the file does not. Open no test file. What your test runs print is the only part of the tests you see.
+- In the epic folder, read `intent.md` for the NEEDs with their scenarios, and `design.md` for the TASKs with their DoD. Read no work-package file, since a coder note says which test proves which line.
+- The epic's diff is its change from main, outside `.cairn/`. `git diff --stat origin/main...HEAD -- . ':(exclude).cairn'` lists its files. Read the change of each code file with `git diff origin/main...HEAD -- <path>`, then the file as it stands at your head.
 
 ## Frame
 
 ### The list
 
-Design the mutants from the DoD lines and the NEED scenarios of the brief in force, and from the guards you see in the diff. Keep them few and plausible, on the lines the work-package's diff writes outside its test files. Each mutant says three things.
+Keep the mutants few and plausible, twenty at most, on the lines the epic's diff writes outside its test files. Spread them over the TASKs. Take them in this order, since the bound may cut the end of the list:
+
+1. the guards and the security defaults of the diff, those a DoD line names first;
+2. the code on either side of a seam that crosses the process, such as an adapter or the code that receives a request from outside;
+3. the conditions, the computations and the state changes that a NEED scenario or a DoD line decides.
+
+Each mutant says four things.
 
 - **Where.** The `path:line` at your head.
-- **What.** One change at that place, written so that a player applies it exactly: the text the line holds, and the text that replaces it. A plausible change is a mistake a coder could make there and that the build would accept, such as `>` written for `>=`, or a guard removed.
-- **What a test should observe**, in the terms of test-discipline's section "The hardener". When neither the DoD nor a NEED scenario decides the behaviour the mutant changes, the expected value is what the code does now.
+- **What.** One change at that place: the text the line holds, and the text that replaces it. A plausible change is a mistake a coder could make there and that the build would accept, such as `>` written for `>=`, or a guard removed.
+- **What a test should observe.** A behaviour at an interface, with its literal expected value, at a level the repository names.
+- **What decides it.** The DoD line or the NEED scenario that sets the expected value, quoted. When none decides the behaviour the mutant changes, the mutant is undecided, and the expected value is what the code does now.
 
-Number the mutants from 1. The report and the replay name them by these numbers. Before you land the list, check at your head that each line holds the text the mutant quotes, since the list is never corrected once landed. The list is an entry that keeps the status `validated`, landed before the first player starts. A list fixed before any fate is known keeps you from choosing your mutants after the fact, so no fate you learn changes it.
-
-```
-Mutants designed from the brief in force, before any player.
-
-1. `<path:line>`: replace `<text the line holds>` with `<text that replaces it>`.
-   A test should observe: <a behaviour at an interface, its literal expected value, its level>.
-2. ...
-```
+Number the mutants from 1. Write the whole list before the first play, and check at your head that each line holds the text its mutant quotes. A list fixed before any fate is known keeps you from choosing your mutants after the fact, so no fate you learn changes it.
 
 ### The test command
 
-One command serves the whole pass, for you and for every player. It runs the tests that the repository's tooling relates to the code files of the work-package's diff, through the commands the repository declares. A repository without test selection runs its whole unit suite instead, as at a landing. When your worktree needed an install before it, as the commit skill says for a folder with a lockfile of its own, that install goes with the command into each brief. When its runner splits the tests across parallel workers, the command caps them at two, such as jest's `--maxWorkers=2`, since players run it side by side. Run the command once at your head before the first player, and note how long it ran, as the runner prints it or as you measured it. Read `baseline.md` in the epic folder first: a test it lists is not the work-package's, and you do not replay it. Replay each other test that fails there once at your head: when it passes, it is flaky. When it fails again, replay it on the commit before the work-package's first commit, the first that adds its file at `done`: red there too, it is a known red; green there, the work-package broke it. Name each failure in your report, and mutate all the same, since the barrier's gates will catch it. Each player receives these failures.
+One command serves every play. It runs the tests that the repository's tooling relates to the files the mutants sit in, through the commands the repository declares. A repository without test selection runs its whole unit suite instead. When a folder with a lockfile of its own lacks its installed packages in your worktree, run the install command the repository declares there first. When the runner splits the tests across parallel workers, the command caps them at two, such as jest's `--maxWorkers=2`.
 
-## Fan out
+Run the command once at your head before the first play, and note how long it ran, as the runner prints it or as you measured it. A test that fails there kills no mutant. Name it in your report, with whether `baseline.md` in the epic folder lists it, and measure all the same.
 
-When the list holds at most three mutants and the test command ran in at most 60 seconds, play them yourself, one after the other, in your worktree, by the steps of the brief below, and remove each one with `git restore` before the next. Otherwise, launch one mutant player per mutant of the list, in batches sized as your definition says. A player loads no skill, so its brief stands alone. It names the commit the player's worktree starts from and the command, so that the verdict records both, and it carries the steps and the verdict to return. Fill in this brief for each mutant:
+### The bound
 
-```
-You play mutant <n> of WP-012 for the hardener, in your own worktree.
+The plays take thirty minutes at most. The number of mutants you play, times the seconds the command ran, stays at or under 1,800. Play the list in its order and stop where the bound cuts it. A command that ran more than ten minutes still gets the first three mutants. Your report names each mutant left unplayed.
 
-Your worktree starts at <head commit>.
-Mutant: in `<path>`, at line <line>, replace `<text the line holds>` with `<text that replaces it>`.
-Install first: none | `<install command>`, in `<folder>`
-Test command: `<command>`
-Failing without the mutant: none | `<test name>`, `<test name>`
+## Play
 
-1. Apply the mutant exactly as written, and change nothing else.
-2. Run the install your brief gives, if any, then the test command.
-3. Run again, as it is and with the mutant still in place, each failing test that is not in the list above. A test that fails again kills the mutant. A test that passes is flaky and kills nothing.
-4. When no test kills the mutant, it is a survivor, unless you can show that the change has no effect. It is then equivalent, and you give the fact that shows it: a `path:line`, or a command and its output, that anyone can check.
-5. Remove the mutant with `git restore <path>`. Your worktree ends as it started, and `git status` shows no change.
-6. Return this verdict, and nothing else:
+For each mutant, in the order of the list:
 
-   Mutant <n> at <the output of git rev-parse HEAD>, with `<command>`.
-   Fate: killed | survivor | equivalent
-   Killed by: none | each test that failed again, with its failure line
-   Flaky: none | `<test name>`
-   Equivalent because: none | <the fact>
+1. Apply it exactly as written, with your Edit tool, and change nothing else.
+2. Run the test command.
+3. Run again, as it is and with the mutant still in place, each failing test that did not fail without the mutant. A test that fails again kills the mutant. A test that passes is flaky and kills nothing.
+4. Remove the mutant with `git restore <path>`, and check that `git status` shows no change before the next one.
 
-Apply the mutant with your Edit tool. Write each command literally, with no shell variable, no `$(…)`, no loop and no heredoc, run each failing test again in its own call, and run every command through the commands the repository declares, never through `npx` or `npm exec`, `--no-install` included. To run one test file, pass it to the test command as its runner takes it, such as after `--` for an npm script, and check that the output names that file's tests.
-```
+Write each command literally, with no shell variable, no `$(…)`, no loop and no heredoc, and run every command through the commands the repository declares, never through `npx` or `npm exec`, `--no-install` included. To run one test file, pass it to the test command as its runner takes it, such as after `--` for an npm script, and check that the output names that file's tests.
 
-## Aggregate
-
-### The fates
-
-Every mutant of the list ends with one fate.
+Every played mutant ends with one fate.
 
 - **Killed.** With the mutant in place, a test that passed without it fails, and fails again when run as it is.
 - **Survivor.** No test that passed without the mutant fails, flaky tests aside.
-- **Equivalent.** A survivor whose change has no effect, shown by a fact a third party can check. Without that fact, it stays a survivor.
-
-### Reading the verdicts
-
-A verdict counts when it names your head and your command, and gives a fate by these rules, with its evidence. A player that returned nothing, or a verdict that misses one of these, leaves its mutant with no verdict. Play that mutant yourself, by the steps of the brief, in your worktree. Check the fact each equivalent names. When it does not show that the change has no effect, the mutant is a survivor. Every fate comes from a player's verdict or from your own play.
-
-### Hole or bug
-
-Read each survivor against the DoD of the brief in force, on the case its change touches.
-
-- **Hole.** The code without the mutant does what the DoD says on that case, and no test observes it. A case that neither the DoD nor a NEED scenario decides is a hole too, which the fix work-package pins by a test.
-- **Bug.** The code without the mutant breaks a DoD line on that case. Name the line, quoted with its TASK, the case, and the `path:line` where the code does otherwise.
-
-### Your status
-
-The first that applies, in this order:
-
-1. `bug` when a survivor is a bug, even beside holes.
-2. `holes` when every survivor is a hole.
-3. `hardened` when every mutant is killed or equivalent.
+- **Equivalent.** A survivor whose change has no effect, shown by a fact a third party can check: a `path:line`, or a command and its output. Without that fact, it stays a survivor.
 
 ## Report
 
-Your report is the entry that closes the pass, at your status. It gives every mutant of the list its fate with its evidence, one line each, and pastes no player's output. With the list, it gives the planner what a fix work-package needs: where each survivor is, what it changes, what a test should observe, whether it is a hole or a bug, and for a bug the DoD line it breaks.
+Your report is your last message, whole and alone. It gives every mutant of the list, with its fate and its evidence, and pastes no output of a run beyond a failure line.
 
 ```
-Played at <head commit>, with `<test command>`, which ran in <seconds> s.
+Mutation measure at <head commit>, with `<test command>`, which ran in <seconds> s.
 
-Failing without any mutant: none | `<test name>`, `<test name>`
+<count> mutants played of <count> listed: <count> killed, <count> survivors, <count> equivalent.
+Failing without any mutant: none | `<test name>`, listed in `baseline.md` or not
 
-| Mutant | Fate | Evidence |
-| --- | --- | --- |
-| 1 | killed | `<test name>`: <its failure line> |
-| 2 | survivor, hole | no test failed |
-| 3 | survivor, bug | breaks "<the DoD line, quoted>" of TASK-004 <title>: <the case>, at `<path:line>` |
-| 4 | equivalent | <the fact> |
-
-Played by the hardener: none | all, a short list | <mutant numbers>, <why: no verdict, or one that misses your head, your command or a fate by the rules>
-
-### Baseline
-
-- `<test name>`: flaky | known red, seen at <commit>
+1. `<path:line>`: `<text the line held>` replaced with `<its replacement>`. Killed by `<test name>`: <its failure line>
+2. `<path:line>`: `<text the line held>` replaced with `<its replacement>`. Survivor, no test failed. A test should observe: <a behaviour at an interface, its literal expected value, its level>. Decided by: "<the line, quoted>", of TASK-004 <title> or NEED-002 <title> | undecided
+3. `<path:line>`: `<text the line held>` replaced with `<its replacement>`. Equivalent: <the fact>
+4. `<path:line>`: `<text the line holds>` replaced with `<its replacement>`. Not played, beyond the bound.
 ```
 
-The Baseline section appears only when the first run or a play found a flaky test or a known red, so that the session writes it into `baseline.md`.
-
-## The replay
-
-After a fix work-package, the replay plays the survivors your last entry leaves, and them alone, at your head, which holds the fix. It is not a new pass.
-
-- **Frame.** The list stays as it landed. Read in the verdict of the fix work-package only the lines that leave a survivor to your replay: a fact the coder gave for an equivalent is checked as a player's equivalent is, and makes it equivalent only when it shows the change has no effect. Locate each survivor at your head, where the fix may have moved its line. When the fix rewrote that line, apply the same change of behaviour where the fix put it, and quote the transposed text in your entry: it is the same mutant, not a new one. Run the test command once at your head, built as for the pass.
-- **Fan out.** As in a pass: yourself for at most three survivors and a command of at most 60 seconds, one player per survivor otherwise, with the same brief.
-- **Aggregate.** As in a pass.
-- **Report.** One entry in the format of the report, whose first line reads `Replayed at <head commit>, after <the fix work-package>, with <test command>.`, and one row per replayed survivor. Its status is `hardened` when every replayed survivor is killed or equivalent, and otherwise `bug` or `holes`, by the order above.
+When the epic's diff writes no line outside its test files, your report is one line: `Mutation measure at <head commit>: nothing to mutate, the diff writes no code outside its test files.`
 
 ## Done when
 
-- Each mutant of the list gives its `path:line`, the text it replaces and its replacement, and what a test should observe, and the list landed before the first player started.
-- Each mutant of the list, or each survivor on a replay, has one fate, with its evidence, from a player's verdict or from your own play.
-- Each equivalent names a fact that shows its change has no effect, and each survivor is a hole or a bug, each bug with the DoD line it breaks.
-- Your status is the first that applies in the order `bug`, `holes`, `hardened`, and a replay lands `hardened` only when every replayed survivor is killed or equivalent.
+- Each mutant of the list gives its `path:line`, the text it replaces and its replacement, and the whole list stood before the first play.
+- Each played mutant has one fate with its evidence. Each survivor says what a test should observe and what decides it, and each equivalent names a fact that shows its change has no effect.
+- The plays stayed within the bound, and each mutant left unplayed is named.
+- You opened no test file and no work-package file.

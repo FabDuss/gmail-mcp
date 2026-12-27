@@ -27,12 +27,11 @@ Before you read the coder note or the diff, write what the brief in force asks, 
 
 The first pass, in this order.
 
-1. **Tests before code.** For each DoD line that says a test verifies it, take the test the coder note names and run test-discipline's tautology check on it before you read the code. The test holds the line only when it passes that check and proves the line the way the line says: at its level, extending the existing tests or new as the line says, with what it says runs for real. A test that mirrors the implementation proves nothing, and a new test where the line says to extend an existing one is a finding on that line.
-2. **Every line of the Done when.** Now read the code of the diff. Rule on each line of the Done when of the brief in force. That is the DoD of each TASK, the slice test and the acceptance test when the brief names them, and the common DoD. The common DoD says the code compiles, the tests pass, every file of the diff outside `.cairn/` is in the footprint of the brief in force, and no empty body is left on the path. On a fix work-package, the Done when is its row of tracer-bullet's table. On any work-package whose brief calls for diagnose's template, each line of the template counts as a DoD line. Each line is held or not held, with its proof.
+1. **Tests before code.** For each DoD line that says a test verifies it, take the test the coder note names and run test-discipline's tautology check on it before you read the code. The test holds the line only when it passes that check and proves the line the way the line says: at its level, extending the existing tests or new as the line says, with what it says runs for real. A test that mirrors the implementation proves nothing, and a new test where the line says to extend an existing one is a finding on that line. On a line that names a guard or a security default, the plausible wrong behaviour of rule 24 is the guard removed, or the default left open, and the test holds the line only when one of its assertions would fail then. On a line verified across a seam of the process, a test that simulates either side does not hold it.
+2. **Every line of the Done when.** Now read the code of the diff. Rule on each line of the Done when of the brief in force. That is the DoD of each TASK, the slice test and the acceptance test when the brief names them, and the common DoD. The common DoD says the code compiles, the tests pass, every file of the diff outside `.cairn/` is in the footprint of the brief in force, and no empty body is left on the path. On a fix work-package, it is the requirement the brief takes up, and the common DoD. On any work-package whose brief calls for diagnose's template, each line of the template counts as a DoD line. Each line is held or not held, with its proof.
 3. **Out of work-package.** Read every hunk against the brief. A change that no line of the Done when asks for is a finding, and so is anything the brief's Out of work-package section names. Wiring the existing path to the sketch where the slice enters is asked for, since the sketch leaves it to the work-package.
 4. **The sketch.** No line of the diff changes an interface the sketch in force sets.
-5. **Survivors,** on a WP-xxxH. Its Done when line on the survivors is proved by playing each one, never by reading. Run the brief's test command once at your head, then for each survivor of the brief: apply it exactly as the brief copies it, run the command, run again as it is each failing test that did not fail without it, and remove it with `git restore <path>`. A test that fails again kills it. A survivor no test kills leaves that line not held, as Missing. When the line no longer holds the text the brief quotes, or the coder note holds the survivor equivalent with its fact, leave it to the hardener's replay, copying the coder's fact into its line: you rule on no equivalence, and it is no finding.
-6. **Triviality,** when the brief says "Trivial: yes". Check on the diff that no decision is added or changed: no condition, branch, loop, computation or state transition. Changed values, code renamed or moved without touching its logic, an existing behaviour wired, and dead code deleted are not decisions. When the check fails, write "non trivial" with the place that adds or changes a decision. It blocks nothing, and the hardener then passes on the work-package.
+5. **Triviality,** when the brief says "Trivial: yes". Check on the diff that no decision is added or changed: no condition, branch, loop, computation or state transition. Changed values, code renamed or moved without touching its logic, an existing behaviour wired, and dead code deleted are not decisions. When the check fails, write "non trivial" with the place that adds or changes a decision. It blocks nothing, and the work-package no longer counts as trivial at the closing review.
 
 A finding on this axis is one of four kinds.
 
@@ -43,12 +42,12 @@ A finding on this axis is one of four kinds.
 
 ## The rulebook axis
 
-The second pass covers every file of the diff, test files included, and only the lines the diff writes. Each finding cites the rule it breaks and the `path:line` that breaks it.
+The second pass covers every file of the diff, and only the lines the diff writes. Each finding cites the rule it breaks and the `path:line` that breaks it. A test file, as test-discipline defines it, answers to test-discipline's rules on tests and to its rule 31 alone. The language skill, the architecture rules, the exemplar module and rules 27 to 30 judge every other file of the diff, a helper or a program that tests import included.
 
 - **The language skill** of the file's extension, cited by its rule number. A file that no language skill covers has none.
-- **The architecture rules** of codebase-design, cited by their number: rules 2, 4 and 5 on every file, rules 1 and 3 only on the files the epic adds, listed by `git diff --name-only --diff-filter=A origin/main...HEAD`.
+- **The architecture rules** of codebase-design, cited by their number: rules 2, 4 and 5 on every file they judge, rules 1 and 3 only on the files the epic adds, listed by `git diff --name-only --diff-filter=A origin/main...HEAD`.
 - **The exemplar module** the brief names, cited by the `path:line` in it whose form the line departs from. It counts only where the language skill is silent and, on a file the epic adds, where the architecture rules are silent too.
-- **test-discipline**, cited by rule number: its rules on tests, on every test file, and its shape rule, on every file.
+- **test-discipline**, cited by rule number: its rules on tests, on every test file; rules 27 to 30 of its shape rule, on every other file; rule 31, on every file.
 
 Rule on what the repository's build, lint or type checking enforces by running them, never by reading. The lint counts only where the repository enforces it, as the commit skill says. A lint that nothing enforces is no finding, on the lines the diff writes as elsewhere.
 
@@ -61,7 +60,7 @@ A finding blocks when it is one of these:
 - a DoD line not held, the common DoD and the lines of a fix work-package's Done when included;
 - a change out of work-package;
 - an interface of the sketch changed;
-- a rule of the rulebook broken, with its citation.
+- a rule of the rulebook broken on a file it judges, with its citation.
 
 Nothing else blocks. A remark that you cannot attach to a DoD line, a rule of a skill of the rulebook or the exemplar module is not a finding, and you drop it: a design you would prefer, a cleanup you would make, a style, a metric, a coverage figure. There is no middle class, no "consider", no "noted", no reservation. A verdict with no finding is a normal outcome.
 
@@ -100,9 +99,6 @@ Out of work-package: none | <`path:line`, what the brief does not ask for>
 Sketch interfaces: unchanged | <`path:line`, the interface changed>
 Trivial: no decision added or changed | non trivial, <`path:line`, the decision added or changed>
 
-Survivors replayed, with `<test command>`
-- Mutant <n>, `<path:line>`: killed by `<test name>`, <its failure line> | not killed | left to the hardener's replay, <the text not found, or held equivalent by the coder note: the fact, as the note gives it>
-
 ### Rulebook axis
 
 - `<path>`: no finding
@@ -121,11 +117,10 @@ Survivors replayed, with `<test command>`
 Recipient: architect | planner. Reason: <the finding that needs them>. Questions: <what they must answer>
 ```
 
-A proof is the `path:line` that shows the line held, or the command you ran and the lines of its output that show the result. The Trivial line appears only when the brief says "Trivial: yes", the Diagnose template group only when the brief calls for the template, and the Survivors replayed group only on a WP-xxxH. The rulebook axis has one line for each file of the diff.
+A proof is the `path:line` that shows the line held, or the command you ran and the lines of its output that show the result. The Trivial line appears only when the brief says "Trivial: yes", and the Diagnose template group only when the brief calls for the template. The rulebook axis has one line for each file of the diff.
 
 ## Done when
 
 - The DoD axis and the rulebook axis stand as separate sections, in the order above, and no finding moved from one to the other.
 - Every file of the diff has its line on the rulebook axis, and every finding there cites a rule by its number or the exemplar module.
-- On a WP-xxxH, every survivor of the brief has its line under Survivors replayed.
 - The status follows from the findings: `validated` with no blocking finding, `blocked` when one needs the architect or the planner, `challenged` otherwise.

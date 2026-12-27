@@ -20,7 +20,7 @@ A landing only adds to the epic branch. Push without force, keep every branch, a
 - A work-package: `.cairn/<epic>/plans/PLAN-xxx-<slug>/packages/WP-xxx.<status>.md`.
 - The epic: `.cairn/<epic>/epic.<status>.md`.
 
-Append at the end of the file, starting with a newline when the file does not end with one, and ending your entry with a newline. Write the entry with your Write tool to a file under `/tmp` named after your epic, your unit and your role, such as `/tmp/EPIC-003-WP-012-hardener.md`, append it with `cat <that file> >> <your unit's file>` alone in its Bash call, then remove the temporary file. Leave earlier entries as they are. Then rename the file to the status your entry sets: `git mv WP-007.ready.md WP-007.done.md`. A new file is born with the status of its first entry.
+Append at the end of the file, starting with a newline when the file does not end with one, and ending your entry with a newline. Write the entry with your Write tool to a file under `/tmp` named after your epic, your unit and your role, such as `/tmp/EPIC-003-WP-012-judge.md`, append it with `cat <that file> >> <your unit's file>` alone in its Bash call, then remove the temporary file. Leave earlier entries as they are. Then rename the file to the status your entry sets: `git mv WP-007.ready.md WP-007.done.md`. A new file is born with the status of its first entry.
 
 ## The entry header
 
@@ -29,7 +29,7 @@ Append at the end of the file, starting with a newline when the file does not en
 ```
 
 - **`<time>`**: UTC. Read it from `date -u +%Y-%m-%dT%H:%MZ` just before the `git commit` that first carries the entry, even when you wrote the entry earlier, and never guess it. An amend or a rebase keeps it.
-- **`<author>`**: your role, as your definition names it (`architect`, `planner`, `coder`, `judge`, `hardener`), or `session`.
+- **`<author>`**: your role, as your definition names it (`architect`, `planner`, `coder`, `judge`), or `session`.
 - **`<status>`**: one word from your row below. It tells the session what comes next.
 
 The content under the header follows the format your own definition or skill sets. Copy each count, commit or result your entry cites from the output or the report that gave it, and run the command again when that output is gone.
@@ -42,8 +42,7 @@ The content under the header follows the format your own definition or skill set
 | architect | `ready` when your answer to a wait leaves the brief in force as it stands; `blocked` addressed to the planner, carrying your answer, when the brief must be recomposed | `designed`; `blocked` when the pilot must answer |
 | coder | `done`; `blocked` | |
 | judge | `validated`; `challenged`; `blocked`, addressed to the architect or the planner | |
-| hardener | `hardened`; `holes`; `bug` | |
-| session | `blocked` when a work-package's `challenged` goes beyond the bound, a landing could not go through, or a coder ran out of turns; `hardened` on a WP-xxxH, on a trivial work-package the judge did not note "non trivial", on the parent of a WP-xxxH whose verdict shows every survivor killed, or when the pilot accepts the survivors a work-package keeps at the bound of hardener reports, with an entry saying why | the pilot's answer to a wait; `draft`, `ideation`, `confirmed`, `designed`, `closing`, `delivered`, `abandoned`; `confirmed` or `designed` also when it sends a gap back to the architect or the planner, with the gap in the entry |
+| session | `blocked` when a work-package's `challenged` goes beyond the bound, a landing could not go through, or a coder ran out of turns | the pilot's answer to a wait; `draft`, `ideation`, `confirmed`, `designed`, `closing`, `delivered`, `abandoned`; `confirmed` or `designed` also when it sends a gap back to the architect or the planner, with the gap in the entry |
 
 - An entry may keep the file's current status: it records a fact and changes nothing that comes next.
 - `blocked` addresses the footprint and the sketch to the planner, and the design to the architect. Only the architect addresses the pilot, and only in the epic file.
@@ -54,9 +53,9 @@ Answer in the file that asks, with an entry whose status restarts the work. If y
 
 ## The commit
 
-One commit carries the run: `git commit -m "<subject>"`. A hardener's pass is the one exception: the hardener lands its list of mutants first, as an entry that keeps the file's status, by the Finished path, before it launches a single player; then it lands its report.
+One commit carries the run: `git commit -m "<subject>"`.
 
-- **Subject**: `<type>(<unit>): <summary>`. The unit is the work-package or the epic of your entry, as its file names it (`WP-012`, `WP-012H`, `WP-012B`, `EPIC-003`), or their closest common parent, plan or epic, when your entries span several files. Add ` [skip ci]` when the commit touches only `.cairn/`.
+- **Subject**: `<type>(<unit>): <summary>`. The unit is the work-package or the epic of your entry, as its file names it (`WP-012`, `EPIC-003`), or their closest common parent, plan or epic, when your entries span several files. Add ` [skip ci]` when the commit touches only `.cairn/`.
 - **Type**: `feat`, `fix`, `refactor`, `perf`, `test`, `docs` or `chore`. A commit that holds only Cairn files is `chore`.
 - **Summary**: short and imperative, with no trailing period. Name a real symbol when one carries the change: `feat(WP-012): parse ISO dates in ImportRow`, never `feat(WP-012): import improvements`.
 - **No body of your own**: your entry carries the detail, and the summary does not restate your status. If your environment asks for attribution trailers, give them in a second `-m`, so that a blank line separates them from the subject.
@@ -119,5 +118,5 @@ The session lands its writes from its clone, on the epic branch, staging only th
 ## Done when
 
 - Your entry is the last one in your unit's file, its header in the form above, with a status from your row, and the file is named after that status.
-- One commit carries your run, two for a hardener's pass (its list, then its report), each with a subject in the form above; a stopped run's commit holds only its entry's file, and the tree if it wrote FACTs.
+- One commit carries your run, with a subject in the form above; a stopped run's commit holds only its entry's file, and the tree if it wrote FACTs.
 - `git log -1 origin/epic/<id>/main` shows your commit, or your last message says why you could not land.

@@ -6,7 +6,7 @@
 
 - **Header**: epic, state (draft or confirmed), last invocation, date of confirmation, origin when the epic comes from a draft or a ticket (its reference, read as data), or from a reproduced defect (its reference FACT and its reproduction FACT).
 - **Intention**: the destination in one sentence: for whom, which problem, which result.
-- **Concepts**: one row per concept: the pilot's word, the concept in the code, status (aligned, gap to settle, new), and the fact or question behind it. Once a concept exists in the code, its name wins downstream.
+- **Concepts**: one row per concept: the pilot's word, the concept in the code, status (aligned, extended, redefined, new, gap to settle), and the facts and questions behind it. Once a concept exists in the code, its name wins downstream.
 - **Behavioural NEEDs**: identifier, title, scenario (given, when, then) written with the terms of the concept table, originating questions.
 - **Constraint NEEDs**: the same, with a measurable threshold instead of a scenario.
 - **Out of scope**: one line per subject, with the question where it was dismissed, and its draft if there is one.
@@ -24,6 +24,9 @@
 - No NEED rests on an open question or on a subject reported as a draft.
 - Every decided question at the end of a branch leads to a NEED, an out-of-scope line, a draft, or a question for the architect.
 - Every term of a scenario is in the concept table.
+- Every NEED that a concept of the code serves names that concept in its scenario.
+- Every concept at `extended` cites the FACT of the concept it extends.
+- Every concept at `redefined` or `new` cites a decided integration question, which cites the FACTs of its search.
 - The fog is empty at confirmation.
 
 ## Warning signs
@@ -31,7 +34,8 @@
 - No option rejected in the tree: the opening did not happen, and ideation converged from the first round.
 - No draft and no out-of-scope line on a broad subject: everything was accepted. The fog triage exists to correct this.
 - Many drafts: the destination is too vague, or the pilot is deferring the hard part. Check that the core did not leave with them.
-- Many new concepts: the epic touches the domain model. Say so first in the questions for the architect.
+- Many new concepts: the search for what exists was short, or the epic touches the domain model. Weigh each again against the three forms of ideate, then say so first in the questions for the architect.
+- Several extensions of one concept, each with a case of its own: the concept is due to be redefined.
 
 ## The draft epic
 

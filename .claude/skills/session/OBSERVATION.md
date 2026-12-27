@@ -1,6 +1,6 @@
 # The observation
 
-At step 5 of the barrier, and at the close when main entered, you observe the NEEDs that your skill names: those that `plan.md` says this plan closes and, at the last barrier and at the close, those whose latest observation saw other code than your head. You play each one on the running app, at the head that main entered and your gates passed on, and each proof becomes a FACT in the tree. What the environment keeps you from observing goes to the pilot. The pilot then accepts or rejects the observation, and the barrier goes on from step 7, or at the close, the close goes on as CLOSE.md says. At the last barrier the architecture critique reads your clone while you observe: keep every scratch file under `/tmp`, and write nothing in the clone but the tree.
+At step 5 of the barrier, and at the close when main entered, you observe the NEEDs that your skill names: those that `plan.md` says this plan closes and, at the last barrier and at the close, those whose latest observation saw other code than your head. You play each one on the running app, at the head that main entered and your gates passed on, and each proof becomes a FACT in the tree. What the environment keeps you from observing goes to the pilot. An observation that holds on its own lets the barrier go on from step 7 at once, and any other waits for the pilot, who accepts or rejects it. At the close, the close goes on as CLOSE.md says. At the last barrier the architecture critique reads your clone while you observe: keep every scratch file under `/tmp`, and write nothing in the clone but the tree.
 
 A test run belongs to the gates, never to the observation. Your drive runs no test and reuses none, the acceptance tests of the epic included.
 
@@ -74,24 +74,31 @@ Anything else you observe that the next plan should know, such as an error in a 
 
 ## Put it to the pilot
 
-Put the observation to the pilot in one message. Take the NEEDs one by one, each shown by its title with its identifier, and give each one of these:
+Put the observation to the pilot in one message, which opens with 👀 when it waits on their acceptance, and with 🟢 when the observation holds on its own. Take the NEEDs one by one, each shown by its title with its identifier, and give each one of these:
 
 - **Observed by you.** How what you saw reads against its scenario, with its FACTs.
 - **For the pilot to observe.** The steps of its scenario, and what they should see at its end.
-- **Observable by nobody.** What was tried and what is missing. It is judged on the gates, which passed at your head, and the pilot decides.
+- **Observable by nobody.** What was tried and what is missing. It is judged on the gates, which passed at your head.
 
 For what they must observe, give the branch `epic/<id>/main` and your head, already merged with main, with the exact commands to check it out, install it and start it on their machine. When the repository's CI deploys the epic branch, give that deployment at your head instead.
 
-Ask them to accept or reject the observation, and on a rejection, what they saw. At the last barrier, the same message then carries the closing review's items, as your skill says, and tells the pilot that the PR goes ready on their acceptance of the NEEDs alone, unless they fix a proposal in this epic, and that a proposal they leave undecided is dropped. When they cannot answer live, send it by to-questionnaire.
+The observation holds on its own when each NEED of it is in one of two cases, and at least one is in the first. You observed it yourself, its scenario played whole along the path it names, and it holds against its scenario or its threshold. Or nobody can observe it, its FACT gives what was tried and what is missing, and the gates that judge it passed at your head. Then nothing waits on the pilot. The barrier commit lands in the turn of the message, or at the close your observation entry. The message says that the observation passed on your reading alone, and names each NEED judged on the gates alone. It says too that their rejection, while the PR is unmerged, reopens it as a change asked on the PR.
 
-Write what the pilot reports seeing as a FACT, with the pilot as its source, the commit or deployment they observed, and "reported by the pilot" as its certainty. Their acceptance leads to the barrier commit, or at the close to your observation entry, and their rejection to the gaps, as your skill says.
+Two cases keep the wait on an observation that holds. The pilot asked to accept this epic's barriers themselves, which you record when they say so, in an entry that keeps the status and whose first line reads `Pilot's hold: barriers`. Or, at the last barrier, you recommend fixing a proposal in this epic.
+
+In every other case, a NEED left to the pilot, one that does not hold, or an observation in which you observed no NEED yourself, ask them to accept or reject the observation, and on a rejection, what they saw. When they cannot answer live, send it by to-questionnaire.
+
+At the last barrier, the same message then carries the closing review's items, as your skill says. It tells the pilot that the PR goes ready without waiting for those items, unless they fix a proposal in this epic, and that a proposal with no decision when they merge is dropped.
+
+Write what the pilot reports seeing as a FACT, with the pilot as its source, the commit or deployment they observed, and "reported by the pilot" as its certainty. Their acceptance leads to the barrier commit, or at the close to your observation entry. Given after an observation that held on its own, it lands as an observation entry of yours that keeps the status. Their rejection leads to the gaps, as your skill says.
 
 ## The barrier entry
 
-Your barrier entry, under the header the commit skill sets, carries the observation in this form, with one line for each NEED you observed. At the close, the same lines go in an entry of yours that keeps the status. Each entry in this form is an observation entry:
+Your barrier entry, under the header the commit skill sets, carries the observation in this form, with its Acceptance line and one line for each NEED you observed. At the close, the same lines go in an entry of yours that keeps the status. Each entry in this form is an observation entry:
 
 ```
 Observed at <commit>.
+Acceptance: by the pilot | not asked, the observation holds on its own
 
 - NEED-002 <title>: holds, observed by the session. FACT-031, FACT-032
 - NEED-004 <title>: holds, observed by the pilot. FACT-035
@@ -103,4 +110,4 @@ Observed at <commit>.
 - Each NEED this barrier observes is observed by you, observed by the pilot, or named as observable by nobody, with what was tried.
 - Each proof is a FACT at the observed commit that gives the action, what was seen and the entry driven, and quotes no secret.
 - Nothing you started still runs, `git status` shows no change of yours, and the tree is landed.
-- The pilot has accepted or rejected the observation, and what they reported seeing is a FACT.
+- The observation holds on its own, or the pilot has accepted or rejected it, and what they reported seeing is a FACT.
